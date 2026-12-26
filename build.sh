@@ -3,7 +3,7 @@
 set -e
 SDK=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}
 rm -rf out && mkdir -p out/classes
-javac -nowarn -Xlint:-options -source 7 -target 7 -bootclasspath "$SDK" -d out/classes src/com/miro/tegragrid/*.java
+javac -nowarn -Xlint:-options -source 8 -target 8 -bootclasspath "$SDK" -d out/classes src/com/miro/tegragrid/*.java
 dalvik-exchange --dex --output=out/classes.dex out/classes
 aapt package -f -M AndroidManifest.xml -I "$SDK" -F out/raw.apk
 (cd out && aapt add raw.apk classes.dex >/dev/null)
